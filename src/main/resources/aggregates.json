@@ -1,0 +1,313 @@
+{
+  "roots": [
+    {
+      "table": "classification",
+      "pk_column": "classification_id",
+      "children": [
+        {
+          "table": "classification_assignment",
+          "join_column": "classification_id",
+          "sort_columns": [ "object_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "combination",
+      "pk_column": "combination_id",
+      "children": [
+        {
+          "table": "combination_item",
+          "join_column": "combination_id",
+          "sort_columns": [ "variable_id", "subdomain_id", "variable_set_id", "member_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube",
+      "pk_column": "cube_id",
+      "children": [
+        {
+          "table": "cube_to_combination",
+          "join_column": "cube_id",
+          "sort_columns": [ "combination_id" ],
+          "children": []
+        },
+        {
+          "table": "cube_to_table",
+          "join_column": "cube_id",
+          "sort_columns": [ "table_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube_group",
+      "pk_column": "cube_group_id",
+      "children": [
+        {
+          "table": "cube_group_enumeration",
+          "join_column": "cube_group_id",
+          "sort_columns": [ "order", "cube_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube_hierarchy",
+      "pk_column": "cube_hierarchy_id",
+      "children": [
+        {
+          "table": "cube_hierarchy_node",
+          "join_column": "cube_hierarchy_id",
+          "sort_columns": [ "order", "node_code" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube_link",
+      "pk_column": "cube_link_id",
+      "children": [
+        {
+          "table": "cube_structure_item_link",
+          "pk_column": "cube_structure_item_link_id",
+          "join_column": "cube_link_id",
+          "sort_columns": [ "cube_structure_item_link_id" ],
+          "children": [
+            {
+              "table": "member_link",
+              "join_column": "cube_structure_item_link_id",
+              "sort_columns": [ "foreign_member_id", "primary_member_id" ],
+              "children": []
+            }
+          ]
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube_mapping",
+      "pk_column": "cube_mapping_id",
+      "children": [
+        {
+          "table": "mapping_to_cube",
+          "join_column": "cube_mapping_id",
+          "sort_columns": [ "mapping_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube_relationship",
+      "pk_column": "cube_relationship_id",
+      "children": [],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "cube_structure",
+      "pk_column": "cube_structure_id",
+      "children": [
+        {
+          "table": "cube_structure_item",
+          "join_column": "cube_structure_id",
+          "sort_columns": [ "order", "cube_structure_item_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "domain",
+      "pk_column": "domain_id",
+      "join_column": "",
+      "children": [],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "facet_collection",
+      "pk_column": "facet_id",
+      "children": [
+        {
+          "table": "facet_enumeration",
+          "join_column": "facet_id",
+          "sort_columns": [ "facet_type", "observation_value" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "framework",
+      "pk_column": "framework_id",
+      "children": [
+        {
+          "table": "framework_hierarchy",
+          "join_column": "framework_id",
+          "sort_columns": [ "member_hierarchy_id" ],
+          "children": []
+        },
+        {
+          "table": "framework_subdomain",
+          "join_column": "framework_id",
+          "sort_columns": [ "subdomain_id" ],
+          "children": []
+        },
+        {
+          "table": "framework_variable_set",
+          "join_column": "framework_id",
+          "sort_columns": [ "variable_set_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "legal_text",
+      "pk_column": "legal_text_id",
+      "children": [
+        {
+          "table": "legal_reference",
+          "join_column": "legal_text_id",
+          "sort_columns": [ "object_type", "object_id" ],
+          "children": []
+        }
+      ],
+      "output_path": []
+    },
+    {
+      "table": "maintenance_agency",
+      "pk_column": "maintenance_agency_id",
+      "children": [],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "member",
+      "join_column": "",
+      "pk_column": "member_id",
+      "children": [],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "member_hierarchy",
+      "pk_column": "member_hierarchy_id",
+      "children": [
+        {
+          "table": "member_hierarchy_node",
+          "join_column": "member_hierarchy_id",
+          "sort_columns": [ "member_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "semantic_transformation_rule",
+      "pk_column": "semantic_transformation_rule_id",
+      "children": [
+        {
+          "table": "logical_transformation_rule",
+          "join_column": "semantic_transformation_rule_id",
+          "sort_columns": [ "logical_transformation_rule_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "subdomain",
+      "pk_column": "subdomain_id",
+      "children": [
+        {
+          "table": "subdomain_enumeration",
+          "join_column": "subdomain_id",
+          "sort_columns": [ "order", "subdomain_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "table",
+      "pk_column": "table_id",
+      "children": [
+        {
+          "table": "table_cell",
+          "pk_column": "cell_id",
+          "join_column": "table_id",
+          "sort_columns": [ "cell_id" ],
+          "children": [
+            {
+              "table": "cell_position",
+              "join_column": "cell_id",
+              "sort_columns": [ "axis_ordinate_id" ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "table": "axis",
+          "pk_column": "axis_id",
+          "join_column": "table_id",
+          "sort_columns": [ "orientation", "axis_id" ],
+          "children": [
+            {
+              "table": "axis_ordinate",
+              "pk_column": "axis_ordinate_id",
+              "join_column": "axis_id",
+              "sort_columns": [ "order", "axis_ordinate_id" ],
+              "children": [
+                {
+                  "table": "ordinate_item",
+                  "join_column": "axis_ordinate_id",
+                  "sort_columns": [ "variable_id", "member_id" ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "variable",
+      "pk_column": "variable_id",
+      "children": [],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "variable_mapping",
+      "pk_column": "variable_mapping_id",
+      "children": [
+        {
+          "table": "variable_mapping_item",
+          "join_column": "variable_mapping_id",
+          "sort_columns": [ "variable_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    },
+    {
+      "table": "variable_set",
+      "pk_column": "variable_set_id",
+      "children": [
+        {
+          "table": "variable_set_enumeration",
+          "join_column": "variable_set_id",
+          "sort_columns": [ "order", "variable_id" ],
+          "children": []
+        }
+      ],
+      "output_path": [ "maintenance_agency_id" ]
+    }
+  ]
+}
