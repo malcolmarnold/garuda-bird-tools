@@ -462,12 +462,12 @@ public class MetadataLoader {
         // Create primary keys first
         Map<String, String> primaryKeys = new HashMap<>();
         for (String tableName : tableNames) {
-            List<String> primaryKeyColumns = findPrimaryKeyColumn(conn, tableName);
+            Set<String> primaryKeyColumns = findPrimaryKeyColumn(conn, tableName);
             if (!primaryKeyColumns.isEmpty()) {
                 if (createPrimaryKey(dsl, tableName, primaryKeyColumns)) {
                     // For now, only create FKs on single column PKs
                     if (primaryKeyColumns.size() == 1) {
-                        primaryKeys.put(tableName, primaryKeyColumns.get(0));
+                        primaryKeys.put(tableName, primaryKeyColumns.stream().findFirst().get());
                     }
                     log.info("Created primary key on {}, columns: {}", tableName, primaryKeyColumns);
                 }
@@ -481,10 +481,10 @@ public class MetadataLoader {
     /**
      * Finds the primary key columns for a table
      */
-    private List<String> findPrimaryKeyColumn(Connection conn, String tableName) throws SQLException {
+    private Set<String> findPrimaryKeyColumn(Connection conn, String tableName) throws SQLException {
 
         DatabaseMetaData metaData = conn.getMetaData();
-        List<String> ret = new ArrayList<>();
+        Set<String> ret = new HashSet<>();
         try (ResultSet columns = metaData.getColumns(null, null, tableName, null)) {
             while (columns.next()) {
                 String columnName = columns.getString("COLUMN_NAME").toLowerCase();
@@ -500,7 +500,7 @@ public class MetadataLoader {
     /**
      * Creates a primary key constraint on the specified table and column
      */
-    private boolean createPrimaryKey(DSLContext dsl, String tableName, List<String> columnNames) {
+    private boolean createPrimaryKey(DSLContext dsl, String tableName, Set<String> columnNames) {
         if (columnNames == null || columnNames.isEmpty()) {
             log.warn("Warning: No columns provided for primary key on table " + tableName);
             return false;
@@ -528,7 +528,7 @@ public class MetadataLoader {
     private void createForeignKeys(DSLContext dsl, Connection conn, Set<String> tableNames, Map<String, String> primaryKeys) {
         for (String tableName : tableNames) {
             try {
-                List<String> columnNames = getColumnNames(conn, tableName);
+                Set<String> columnNames = getColumnNames(conn, tableName);
 
                 for (String columnName : columnNames) {
                     // Check if this column name ends with any primary key column from other tables
@@ -555,8 +555,8 @@ public class MetadataLoader {
     /**
      * Gets all column names for a table
      */
-    private List<String> getColumnNames(Connection conn, String tableName) throws SQLException {
-        List<String> columnNames = new ArrayList<>();
+    private Set<String> getColumnNames(Connection conn, String tableName) throws SQLException {
+        Set<String> columnNames = new HashSet<>();
         DatabaseMetaData metaData = conn.getMetaData();
 
         try (ResultSet columns = metaData.getColumns(null, null, tableName, null)) {
